@@ -16,8 +16,7 @@
     <p>Also available over Tor.</p>
   {/if}
   <p class="legal">
-    © 2025–2026 Qezta (OPC) Pvt. Ltd. All rights reserved. The Qezta torus
-    logo is a trademark of Qezta (OPC) Pvt. Ltd.
+    © 2025–2026 Qezta (OPC) Pvt. Ltd. All rights reserved.
   </p>
 </footer>
 
