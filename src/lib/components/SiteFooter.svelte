@@ -1,4 +1,11 @@
 <footer class="site-footer">
+  <nav aria-label="Divit's social profiles">
+    <span class="label">Elsewhere</span>
+    <a rel="me" href="https://mastodon.social/@divit">Mastodon</a>
+    <a rel="me" href="https://bsky.app/profile/divitm.bsky.social">Bluesky</a>
+    <a rel="me" href="https://www.kaggle.com/divitmittal">Kaggle</a>
+    <a rel="me" href="https://x.com/Divit_Mittal">X</a>
+  </nav>
   <nav aria-label="Alternate access">
     <span class="label">Alternate access</span>
     <a href="https://divit.qezta.com" aria-label="Divit's portfolio over HTTPS"
