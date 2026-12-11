@@ -1,3 +1,7 @@
+<script lang="ts">
+  import { asset } from "$app/paths";
+</script>
+
 <footer class="site-footer">
   <nav aria-label="Alternate access">
     <span class="label">Alternate access</span>
@@ -9,6 +13,11 @@
       <a href="ipns://divit.qezta.com/" title="Open with an IPFS client">IPFS</a
       >
     {/if}
+    <a
+      href={asset("/age.txt")}
+      title="Post-quantum age public key (ML-KEM-768 + X25519). Encrypt with: age -R age.txt"
+      >Age key</a
+    >
   </nav>
   {#if import.meta.env.VITE_IPFS_MIRROR === "1"}
     <p>Chat is available on the HTTPS site.</p>
