@@ -90,12 +90,12 @@ sequenceDiagram
 ## Development
 
 ```sh
-pnpm install
-pnpm dev        # vite dev server
-pnpm check      # svelte-check
-pnpm lint       # prettier + eslint
-pnpm build      # production build (Vercel output)
-pnpm build:ipfs # static mirror in build/ipfs, with chat disabled
+bun install
+bun run dev        # vite dev server
+bun run check      # svelte-check
+bun run lint       # prettier + eslint
+bun run build      # production build (Vercel output)
+bun run build:ipfs # static mirror in build/ipfs, with chat disabled
 ```
 
 ## Environment

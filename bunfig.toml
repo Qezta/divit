@@ -1,0 +1,4 @@
+[install]
+# Supply-chain guard carried over from pnpm: skip versions published < 1 day ago.
+minimumReleaseAge = 86400
+minimumReleaseAgeExcludes = ["@sveltejs/kit", "svelte"]
