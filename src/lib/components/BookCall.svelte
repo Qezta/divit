@@ -1,11 +1,12 @@
 <script lang="ts">
   /*
    * Cal.com popup booking button (free tier).
-   * Set VITE_CALCOM_LINK to "username" or "username/event-slug".
+   * Defaults to cal.com/divitm (event picker). Override with
+   * VITE_CALCOM_LINK, e.g. "divitm/30min" to open one event directly.
    * The embed script is loaded only when the visitor first interacts,
    * so it costs nothing on initial page load.
    */
-  const calLink: string = import.meta.env.VITE_CALCOM_LINK ?? "";
+  const calLink: string = import.meta.env.VITE_CALCOM_LINK || "divitm";
   const namespace = "book-call";
   const origin = "https://app.cal.com";
   const embedSrc = `${origin}/embed/embed.js`;
