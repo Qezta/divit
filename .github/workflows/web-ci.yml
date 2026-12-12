@@ -19,21 +19,21 @@ jobs:
     - name: Nix cache
       uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7
     - name: Install dependencies
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm install
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bun install
         --frozen-lockfile
     - name: Type-check (svelte-check)
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm check
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bun run check
     - name: ESLint
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm exec eslint
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bunx eslint
         .
     - name: Unit tests (vitest)
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm test
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bun run test
     - name: Sitemap tests
       run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_*.py'
     - name: Build (Vercel adapter)
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm build
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bun run build
     - name: Build (IPFS static mirror)
-      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c pnpm build:ipfs
+      run: nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c bun run build:ipfs
     timeout-minutes: 30
 name: web ci
 'on':
@@ -43,8 +43,8 @@ name: web ci
     - static/**
     - scripts/**
     - package.json
-    - pnpm-lock.yaml
-    - pnpm-workspace.yaml
+    - bun.lock
+    - bunfig.toml
     - svelte.config.js
     - vite.config.ts
     - tsconfig.json
@@ -60,8 +60,8 @@ name: web ci
     - static/**
     - scripts/**
     - package.json
-    - pnpm-lock.yaml
-    - pnpm-workspace.yaml
+    - bun.lock
+    - bunfig.toml
     - svelte.config.js
     - vite.config.ts
     - tsconfig.json
