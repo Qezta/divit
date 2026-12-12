@@ -3,6 +3,7 @@
   import Card from "@qezta/ui/components/organisms/Card.svelte";
   import BookCall from "$lib/components/BookCall.svelte";
   import SiteFooter from "$lib/components/SiteFooter.svelte";
+  import LiveStatus from "$lib/components/LiveStatus.svelte";
   import Terminal from "$lib/components/Terminal.svelte";
 </script>
 
@@ -12,6 +13,7 @@
     portraitSrc="./pp_ascii.svg"
   />
 </main>
+<LiveStatus />
 <BookCall />
 <SiteFooter />
 <Terminal />
