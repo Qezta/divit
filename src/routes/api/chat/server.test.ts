@@ -110,6 +110,8 @@ describe('chat generation', () => {
     expect(options.config.httpOptions).toEqual({ timeout: 20_000 });
     expect(options.config.abortSignal).toBeInstanceOf(AbortSignal);
     expect(options.config.systemInstruction).toContain('divit@qezta.com');
+    expect(options.config.systemInstruction).toContain('Book a call');
+    expect(options.config.systemInstruction).toContain('cal.com/divitm');
     expect(options.config.systemInstruction).not.toContain('divitmittal@outlook.in');
     expect(options.config.systemInstruction).toContain('Public portfolio context');
     expect(options.contents).toHaveLength(20);

@@ -1,10 +1,14 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
+  import { mentionsBooking, wantsToBook } from "$lib/utils/booking-intent";
+  import { openBooking, prefetchCal } from "$lib/utils/cal";
 
   interface Message {
     role: "user" | "assistant";
     content: string;
     streaming?: boolean;
+    /** Show a "Book a call" handoff under this assistant reply. */
+    bookable?: boolean;
   }
 
   const suggestions = ["Projects", "Experience", "Skills", "Contact"];
@@ -117,7 +121,11 @@
         "Chat unavailable. Try again in a moment.";
       messages = messages;
     } finally {
-      messages[messages.length - 1].streaming = false;
+      const reply = messages[messages.length - 1];
+      reply.streaming = false;
+      reply.bookable =
+        !hasError && (wantsToBook(text) || mentionsBooking(reply.content));
+      if (reply.bookable) prefetchCal();
       messages = messages;
       isLoading = false;
       await scrollToBottom();
@@ -201,6 +209,13 @@
                 {message.content}
               {/if}
             </div>
+            {#if message.bookable}
+              <button class="book-call" on:click={() => openBooking()}>
+                <span>Book a call with Divit</span><span aria-hidden="true"
+                  >↗</span
+                >
+              </button>
+            {/if}
           </div>
         {/each}
       {/if}
@@ -412,6 +427,29 @@
   }
   .pending {
     color: #aaa;
+  }
+  .book-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 12px;
+    border: 1px solid #ff477f;
+    border-radius: 4px;
+    background: transparent;
+    color: #ff477f;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .book-call:hover {
+    background: #ff477f;
+    color: #000;
+  }
+  .book-call:focus-visible {
+    outline: 2px solid #ff477f;
+    outline-offset: 3px;
   }
   .input-area {
     display: flex;
