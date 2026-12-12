@@ -1,21 +1,16 @@
 <script lang="ts">
-  import { CAL_URL, openBooking, prefetchCal } from "$lib/utils/cal";
+  import { openBooking, prefetchCal } from "$lib/utils/cal";
 </script>
 
 <section class="book-call" aria-label="Book a call">
-  <a
-    href={CAL_URL}
-    target="_blank"
-    rel="noopener"
-    onclick={(e) => {
-      e.preventDefault();
-      openBooking();
-    }}
+  <button
+    type="button"
+    onclick={() => openBooking()}
     onpointerenter={prefetchCal}
     onfocus={prefetchCal}
   >
     Book a call
-  </a>
+  </button>
 </section>
 
 <style>
@@ -27,7 +22,7 @@
     justify-content: flex-start;
   }
 
-  a {
+  button {
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-size: 13px;
     line-height: 1.6;
@@ -40,14 +35,15 @@
     border: 1px solid #444;
     border-radius: 4px;
     text-decoration: none;
+    cursor: pointer;
   }
 
-  a:hover {
+  button:hover {
     color: #ff477f;
     border-color: #ff477f;
   }
 
-  a:focus-visible {
+  button:focus-visible {
     outline: 2px solid #ff477f;
     outline-offset: 3px;
   }
