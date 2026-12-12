@@ -118,3 +118,33 @@ describe('skills and cowsay', () => {
     expect(output).toContain(` ${'_'.repeat('moo moo'.length + 2)}`);
   });
 });
+
+describe('book', () => {
+  it('opens the event picker by default', () => {
+    const result = executeCommand('book');
+
+    expect(result.isError).toBeUndefined();
+    expect(result.action).toEqual({ type: 'book', link: 'divitm' });
+    expect(result.output).toContain('https://cal.com/divitm');
+  });
+
+  it.each(['15', '30', '30min'])('opens a specific meeting for "%s"', (arg) => {
+    const length = arg.replace('min', '');
+    const result = executeCommand(`book ${arg}`);
+
+    expect(result.action).toEqual({ type: 'book', link: `divitm/${length}min` });
+    expect(result.output).toContain(`(${length} min)`);
+  });
+
+  it('rejects unknown meeting lengths', () => {
+    const result = executeCommand('book 60');
+
+    expect(result.isError).toBe(true);
+    expect(result.action).toBeUndefined();
+    expect(result.output).toContain('Usage: book [15|30]');
+  });
+
+  it('is listed in help', () => {
+    expect(executeCommand('help').output).toContain('book 15|30');
+  });
+});

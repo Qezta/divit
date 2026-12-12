@@ -1,6 +1,7 @@
 export interface CommandResponse {
   output: string;
   isError?: boolean;
+  action?: { type: 'book'; link: string };
 }
 
 export interface CommandDefinition {
@@ -64,6 +65,8 @@ export const commands: Record<string, CommandDefinition> = {
   skills            Show technical expertise
   skills --expert   Show only expert-level skills
   contact           Display contact information
+  book              Book a call (15 or 30 min)
+  book 15|30        Book a specific meeting length
   experience        Show work experience
   resume            View CV
   clear             Clear terminal
@@ -165,6 +168,28 @@ Twitter:      x.com/Divit_Mittal
 
 Feel free to reach out!`
     })
+  },
+
+  book: {
+    description: 'Book a call with Divit',
+    execute: (args) => {
+      const length = args[0]?.replace(/min$/, '');
+      if (length && length !== '15' && length !== '30') {
+        return {
+          output: `Unknown meeting length: ${args[0]}
+Usage: book [15|30]`,
+          isError: true
+        };
+      }
+      const slug = length ? `divitm/${length}min` : 'divitm';
+      // The Terminal component opens the Cal.com popup for this link.
+      return {
+        output: `Opening booking calendar${length ? ` (${length} min)` : ''}...
+
+If nothing opens, visit https://cal.com/${slug}`,
+        action: { type: 'book', link: slug }
+      };
+    }
   },
 
   experience: {
