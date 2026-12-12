@@ -98,6 +98,64 @@ describe("GET /api/status", () => {
     expect(headers.Authorization).toBe("Bearer test-token");
   });
 
+  it("prefers a newer squash-merged PR over an older push", async () => {
+    const merged = {
+      type: "PullRequestEvent",
+      created_at: "2026-12-12T23:32:08Z",
+      repo: { name: "Qezta/divit" },
+      payload: {
+        action: "merged",
+        pull_request: {
+          url: "https://api.github.com/repos/Qezta/divit/pulls/35",
+        },
+      },
+    };
+    const opened = {
+      ...merged,
+      created_at: "2026-12-12T23:40:00Z",
+      payload: { ...merged.payload, action: "opened" },
+    };
+    route({
+      "/events/public": () => ok([opened, merged, ...pushEvents]),
+      "/pulls/35": () => ok({ merge_commit_sha: "e0d8c8b" }),
+      "/commits/e0d8c8b": () =>
+        ok({
+          html_url: "https://github.com/Qezta/divit/commit/e0d8c8b",
+          commit: { message: "feat(status): show live last commit (#35)" },
+        }),
+    });
+    const { body } = await status();
+
+    expect(body.commit).toEqual({
+      repo: "Qezta/divit",
+      message: "feat(status): show live last commit (#35)",
+      url: "https://github.com/Qezta/divit/commit/e0d8c8b",
+      at: "2026-12-12T23:32:08Z",
+    });
+  });
+
+  it("skips a merged PR without a merge commit and falls back to the push", async () => {
+    const merged = {
+      type: "PullRequestEvent",
+      created_at: "2026-12-12T23:32:08Z",
+      repo: { name: "Qezta/divit" },
+      payload: {
+        action: "merged",
+        pull_request: {
+          url: "https://api.github.com/repos/Qezta/divit/pulls/9",
+        },
+      },
+    };
+    route({
+      "/events/public": () => ok([merged, ...pushEvents]),
+      "/pulls/9": () => ok({ merge_commit_sha: null }),
+      "/commits/abc123": () => ok(commit),
+    });
+    const { body } = await status();
+
+    expect(body.commit.repo).toBe("DivitMittal/infra-nixCfg");
+  });
+
   it("returns null commit when there are no recent pushes", async () => {
     route({ "/events/public": () => ok([pushEvents[0]]) });
     const { body } = await status();
