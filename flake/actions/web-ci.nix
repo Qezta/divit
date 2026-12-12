@@ -6,15 +6,16 @@ _: let
     nixInstall = "nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c"; # v35
     nixCache = "DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7"; # v15
   };
-  ## Node 24 matches the Vercel project's node_version; pinned via flake.lock.
-  node = cmd: "nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#pnpm -c ${cmd}";
+  ## Bun manages packages and scripts; Node 24 (matching the Vercel project's
+  ## node_version) stays on PATH for tools that shell out to node. Pinned via flake.lock.
+  node = cmd: "nix shell --inputs-from . nixpkgs#nodejs_24 nixpkgs#bun -c ${cmd}";
   paths = [
     "src/**"
     "static/**"
     "scripts/**"
     "package.json"
-    "pnpm-lock.yaml"
-    "pnpm-workspace.yaml"
+    "bun.lock"
+    "bunfig.toml"
     "svelte.config.js"
     "vite.config.ts"
     "tsconfig.json"
@@ -56,21 +57,21 @@ in {
         }
         {
           name = "Install dependencies";
-          run = node "pnpm install --frozen-lockfile";
+          run = node "bun install --frozen-lockfile";
         }
         {
           name = "Type-check (svelte-check)";
-          run = node "pnpm check";
+          run = node "bun run check";
         }
         {
-          ## `pnpm lint` also runs prettier --check, which fails repo-wide
+          ## `bun run lint` also runs prettier --check, which fails repo-wide
           ## (no shared Prettier config yet); ESLint alone is clean.
           name = "ESLint";
-          run = node "pnpm exec eslint .";
+          run = node "bunx eslint .";
         }
         {
           name = "Unit tests (vitest)";
-          run = node "pnpm test";
+          run = node "bun run test";
         }
         {
           name = "Sitemap tests";
@@ -78,11 +79,11 @@ in {
         }
         {
           name = "Build (Vercel adapter)";
-          run = node "pnpm build";
+          run = node "bun run build";
         }
         {
           name = "Build (IPFS static mirror)";
-          run = node "pnpm build:ipfs";
+          run = node "bun run build:ipfs";
         }
       ];
     };

@@ -28,10 +28,11 @@
             alejandra
             ;
           ## Deploys (Vercel); not packaged in nixpkgs, so run a pinned release
-          ## via `pnpm dlx` (same approach as OS-nixCfg's mkPnpmDlxBin).
+          ## via `bunx`.
           vercel = pkgs.writeShellScriptBin "vercel" ''
-            exec ${pkgs.pnpm}/bin/pnpm dlx vercel@65.9.0 "$@"
+            exec ${pkgs.bun}/bin/bunx vercel@65.9.0 "$@"
           '';
+          inherit (pkgs) bun;
         };
       };
     };

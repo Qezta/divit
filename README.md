@@ -1,8 +1,6 @@
 <div id="top">
     <div align="center">
-        <img alt='Animated Qezta torus logo' title='Qezta' height=250 width=250 src='https://qezta.com/qezta.gif' /><sup>™</sup>
-        <p>The Qezta torus logo, including its animated version, is a trademark of Qezta (OPC) Pvt. Ltd.</p>
-        <p>© 2025–2026 Qezta (OPC) Pvt. Ltd. All rights reserved.</p>
+        <img alt='Divit Mittal' title='Divit Mittal' height=250 width=250 src='https://github.com/DivitMittal.png?size=500' />
         <h1 align='center'>divit</h1>
         <strong>divit.qezta.com: personal portfolio with Gemini-powered RAG chatbot</strong>
     </div>
@@ -90,12 +88,12 @@ sequenceDiagram
 ## Development
 
 ```sh
-pnpm install
-pnpm dev        # vite dev server
-pnpm check      # svelte-check
-pnpm lint       # prettier + eslint
-pnpm build      # production build (Vercel output)
-pnpm build:ipfs # static mirror in build/ipfs, with chat disabled
+bun install
+bun run dev        # vite dev server
+bun run check      # svelte-check
+bun run lint       # prettier + eslint
+bun run build      # production build (Vercel output)
+bun run build:ipfs # static mirror in build/ipfs, with chat disabled
 ```
 
 ## Environment
