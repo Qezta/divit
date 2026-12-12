@@ -4,6 +4,7 @@
     executeCommand,
     type CommandResponse,
   } from "$lib/data/terminal-commands";
+  import { openBooking } from "$lib/utils/cal";
 
   interface HistoryEntry {
     input: string;
@@ -63,6 +64,11 @@ about  background & experience`,
         "https://europa.eu/europass/eportfolio/screen/share/33683761-9b95-4b23-8184-fa65f7a14e06?lang=en",
         "_blank",
       );
+    }
+
+    // Open the Cal.com popup for the book command
+    if (result.action?.type === "book") {
+      openBooking(result.action.link);
     }
 
     // Add to history
