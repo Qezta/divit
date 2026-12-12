@@ -41,11 +41,34 @@ function githubHeaders(): Record<string, string> {
   return headers;
 }
 
-interface PushEvent {
+interface ActivityEvent {
   type: string;
   created_at: string;
   repo: { name: string };
-  payload: { head?: string };
+  payload: {
+    head?: string;
+    action?: string;
+    pull_request?: { url?: string };
+  };
+}
+
+/** Pushes and merged PRs both land commits. Squash merges only appear as the latter. */
+async function commitSha(
+  event: ActivityEvent,
+  headers: Record<string, string>,
+): Promise<string | null> {
+  if (event.type === "PushEvent") return event.payload.head ?? null;
+  const prUrl = event.payload.pull_request?.url;
+  if (
+    event.type !== "PullRequestEvent" ||
+    event.payload.action !== "merged" ||
+    !prUrl?.startsWith("https://api.github.com/")
+  )
+    return null;
+  const pr = (await getJson(prUrl, headers)) as {
+    merge_commit_sha?: string | null;
+  };
+  return pr.merge_commit_sha ?? null;
 }
 
 async function latestCommit(): Promise<CommitStatus | null> {
@@ -53,15 +76,26 @@ async function latestCommit(): Promise<CommitStatus | null> {
   const events = (await getJson(
     `https://api.github.com/users/${GITHUB_USER}/events/public?per_page=100`,
     headers,
-  )) as PushEvent[];
-  const push = events.find(
-    (event) => event.type === "PushEvent" && event.payload.head,
+  )) as ActivityEvent[];
+  const candidates = events.filter(
+    (event) =>
+      (event.type === "PushEvent" && event.payload.head) ||
+      (event.type === "PullRequestEvent" && event.payload.action === "merged"),
   );
-  if (!push) return null;
+  let push: ActivityEvent | undefined;
+  let sha: string | null = null;
+  for (const event of candidates.slice(0, 3)) {
+    sha = await commitSha(event, headers);
+    if (sha) {
+      push = event;
+      break;
+    }
+  }
+  if (!push || !sha) return null;
 
-  // Push events no longer embed commit messages, so look up the head commit.
+  // Events no longer embed commit messages, so look up the commit.
   const commit = (await getJson(
-    `https://api.github.com/repos/${push.repo.name}/commits/${push.payload.head}`,
+    `https://api.github.com/repos/${push.repo.name}/commits/${sha}`,
     headers,
   )) as { html_url: string; commit: { message: string } };
   const url = safeUrl(commit.html_url);
