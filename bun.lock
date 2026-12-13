@@ -5,11 +5,14 @@
     "": {
       "name": "@qezta/divit-site",
       "dependencies": {
+        "@fortawesome/free-brands-svg-icons": "^6.7.2",
+        "@fortawesome/free-solid-svg-icons": "^6.7.2",
         "@google/genai": "^1.0.0",
-        "@qezta/ui": "github:Qezta/ui#ffed207492c00d978be0d0ac01bc9d66637fb347",
+        "@qezta/ui": "github:Qezta/ui#df77c06524fab4136005bb3f27fa373eea99caae",
         "@vercel/analytics": "^1.5.0",
         "@vercel/speed-insights": "^1.2.0",
         "sass": "^1.89.0",
+        "svelte-fa": "^3.0.4",
         "three": "^0.178.0",
       },
       "devDependencies": {
@@ -287,7 +290,7 @@
 
     "@protobufjs/utf8": ["@protobufjs/utf8@1.1.2", "", {}, "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="],
 
-    "@qezta/ui": ["@qezta/ui@github:Qezta/ui#ffed207", { "dependencies": { "@fortawesome/free-brands-svg-icons": "^6.7.2", "@fortawesome/free-solid-svg-icons": "^6.7.2", "svelte-fa": "^3.0.4" }, "peerDependencies": { "svelte": "^5.56.3", "three": "^0.178.0" } }, "Qezta-ui-ffed207", "sha512-rK4hgOmkSWA7k9ENd0YXFaAi/81BMtVSq8JTH2Qo5TURrqyri4QFYwEwQd0ErHnqzjVOKy7JCG2751P7OK/o5Q=="],
+    "@qezta/ui": ["@qezta/ui@github:Qezta/ui#df77c06", { "dependencies": { "@fortawesome/free-brands-svg-icons": "^6.7.2", "@fortawesome/free-solid-svg-icons": "^6.7.2", "svelte-fa": "^3.0.4" }, "peerDependencies": { "svelte": "^5.56.3", "three": "^0.178.0" } }, "Qezta-ui-df77c06", "sha512-o1LzrTcn1c4DxlcmuMm/xoTtGKNZRHLaVkquQMgu8Bh+/SZYuxfAFizqI0DgvpArCpZt7TwO5gVzw1GolUNQ2w=="],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
 

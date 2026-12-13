@@ -1,6 +1,6 @@
 <script>
   import "$lib/styles/portfolio.css";
-  import Card from "@qezta/ui/components/organisms/Card.svelte";
+  import Card from "$lib/components/profile/Card.svelte";
   import BookCall from "$lib/components/BookCall.svelte";
   import SiteFooter from "$lib/components/SiteFooter.svelte";
   import LastCommit from "$lib/components/LastCommit.svelte";

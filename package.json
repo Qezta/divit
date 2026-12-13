@@ -38,11 +38,14 @@
     "vitest": "^4.1.8"
   },
   "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@google/genai": "^1.0.0",
-    "@qezta/ui": "github:Qezta/ui#ffed207492c00d978be0d0ac01bc9d66637fb347",
+    "@qezta/ui": "github:Qezta/ui#df77c06524fab4136005bb3f27fa373eea99caae",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "sass": "^1.89.0",
+    "svelte-fa": "^3.0.4",
     "three": "^0.178.0"
   },
   "trustedDependencies": [
