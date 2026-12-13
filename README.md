@@ -64,14 +64,14 @@ and skills.
 - **SvelteKit** with `@sveltejs/adapter-vercel`
 - **Three.js** WebGL cursor
 - **Google Gemini 2.0 Flash** via `@google/genai` for the chatbot
-- Shared design system: [`@qezta/ui`](https://github.com/qezta/ui) (git dep, pinned to a tag)
+- Shared design system: [`@qezta/ui`](https://github.com/qezta/ui) (git dep, pinned to a commit) for the cursor, atoms and styles; the profile card lives in `src/lib/components/profile`
 
 ## How the chatbot works
 
 ```mermaid
 sequenceDiagram
   actor V as Visitor
-  participant C as Chatbot (@qezta/ui)
+  participant C as Chatbot
   participant A as POST /api/chat
   participant R as rag.ts
   participant G as Gemini 2.0 Flash
