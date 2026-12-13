@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
-    "@qezta/ui": "github:Qezta/ui#2ef29363c2dc6a2979f5d9b3535459785673eb03",
+    "@qezta/ui": "github:Qezta/ui#182bf76efec9b4bbff4a52c8a1c7b2594e7c5891",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "sass": "^1.89.0",
