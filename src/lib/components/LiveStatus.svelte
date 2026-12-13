@@ -1,66 +1,28 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { timeAgo, type LiveStatus } from "$lib/utils/live-status";
+  import { timeAgo } from "$lib/utils/live-status";
+  import { liveStatus } from "$lib/utils/live-status-store";
 
-  const ipfsMirror = import.meta.env.VITE_IPFS_MIRROR === "1";
-  const REFRESH_MS = 5 * 60_000;
-
-  let status = $state<LiveStatus | null>(null);
-  let now = $state(Date.now());
-
-  async function refresh() {
-    try {
-      const response = await fetch("/api/status");
-      if (response.ok) status = await response.json();
-    } catch {
-      // Status is decorative. Keep whatever we last showed.
-    }
-    now = Date.now();
-  }
-
-  onMount(() => {
-    if (ipfsMirror) return;
-    refresh();
-    const timer = setInterval(() => {
-      if (document.visibilityState === "visible") refresh();
-    }, REFRESH_MS);
-    return () => clearInterval(timer);
-  });
+  // The latest commit is shown inside Live Metrics by LastCommit.
+  const track = $derived($liveStatus.status?.track ?? null);
 </script>
 
-{#if status && (status.commit || status.track)}
-  <!-- Links point to external GitHub and Last.fm pages. -->
+{#if track}
+  <!-- Links point to external Last.fm pages. -->
   <!-- eslint-disable svelte/no-navigation-without-resolve -->
   <section class="live-status" aria-label="Live status">
-    {#if status.commit}
-      <p>
-        <span class="label">last commit</span>
-        <a href={status.commit.url} target="_blank" rel="noopener noreferrer"
-          >{status.commit.message}</a
-        >
-        <span class="meta"
-          >in {status.commit.repo.split("/")[1]} · {timeAgo(
-            status.commit.at,
-            now,
-          )}</span
-        >
-      </p>
-    {/if}
-    {#if status.track}
-      <p>
-        <span class="label"
-          >{#if status.track.nowPlaying}<span class="dot" aria-hidden="true"
-            ></span>listening{:else}last played{/if}</span
-        >
-        <a href={status.track.url} target="_blank" rel="noopener noreferrer"
-          >{status.track.name}</a
-        >
-        <span class="meta"
-          >by {status.track.artist}{#if status.track.at}
-            · {timeAgo(status.track.at, now)}{/if}</span
-        >
-      </p>
-    {/if}
+    <p>
+      <span class="label"
+        >{#if track.nowPlaying}<span class="dot" aria-hidden="true"
+          ></span>listening{:else}last played{/if}</span
+      >
+      <a href={track.url} target="_blank" rel="noopener noreferrer"
+        >{track.name}</a
+      >
+      <span class="meta"
+        >by {track.artist}{#if track.at}
+          · {timeAgo(track.at, $liveStatus.now)}{/if}</span
+      >
+    </p>
   </section>
   <!-- eslint-enable svelte/no-navigation-without-resolve -->
 {/if}

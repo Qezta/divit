@@ -3,6 +3,7 @@
   import Card from "@qezta/ui/components/organisms/Card.svelte";
   import BookCall from "$lib/components/BookCall.svelte";
   import SiteFooter from "$lib/components/SiteFooter.svelte";
+  import LastCommit from "$lib/components/LastCommit.svelte";
   import LiveStatus from "$lib/components/LiveStatus.svelte";
   import Terminal from "$lib/components/Terminal.svelte";
 </script>
@@ -11,7 +12,9 @@
   <Card
     sourceRepo="https://github.com/Qezta/divit"
     portraitSrc="./pp_ascii.svg"
-  />
+  >
+    <LastCommit slot="metrics-live" />
+  </Card>
 </main>
 <LiveStatus />
 <BookCall />
