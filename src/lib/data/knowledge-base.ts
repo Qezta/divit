@@ -129,8 +129,8 @@ This project showcases Divit's ability to work with state-of-the-art architectur
 	},
 	{
 		id: 'project-nixcfg',
-		title: 'OS-nixCfg: Multi-Platform NixOS Configuration',
-		content: `OS-nixCfg is Divit's comprehensive NixOS configuration repository, one of the most starred projects on his GitHub (14+ stars). Key details:
+		title: 'infra-nixCfg: Multi-Platform NixOS Configuration',
+		content: `infra-nixCfg is Divit's comprehensive NixOS configuration repository, one of the most starred projects on his GitHub (14+ stars). Key details:
 
 • Scope: 100+ NixOS modules covering system configuration, home-manager, shell environments, editors, and development tools
 • Platforms: Supports 4+ platforms including NixOS (x86_64, aarch64), nix-darwin (macOS), and WSL
@@ -146,6 +146,7 @@ This repo demonstrates Divit's deep expertise in Nix/NixOS and his philosophy of
 			'configuration',
 			'infrastructure',
 			'system',
+			'infra-nixcfg',
 			'os-nixcfg',
 			'devops',
 			'declarative',
@@ -530,7 +531,7 @@ Experience:
   • Computer Vision Researcher @ MUJ (May–Aug 2025)
   • DevOps & SysAdmin @ UbiOps, Yes!Delft (Dec 2021–Feb 2022)
 
-Key Projects: HybridTransformer-MFIF, OS-nixCfg, CARLA-Autonomous-Driving, DocAssist-LLM, hs-faust, kanata-service
+Key Projects: HybridTransformer-MFIF, infra-nixCfg, CARLA-Autonomous-Driving, DocAssist-LLM, hs-faust, kanata-service
 
 If you're a recruiter or collaborator interested in Divit, the best next step is to reach out via email (divit@qezta.com) or LinkedIn.`,
 		keywords: [

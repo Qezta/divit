@@ -17,7 +17,7 @@ const projects = [
     desc: 'Multi-focus image fusion transformer'
   },
   {
-    name: 'OS-nixCfg',
+    name: 'infra-nixCfg',
     category: 'infrastructure',
     stars: '*** 14',
     desc: 'Multi-platform NixOS configuration'
