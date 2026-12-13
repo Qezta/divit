@@ -17,7 +17,7 @@ describe('executeCommand', () => {
     expect(result.isError).toBeUndefined();
     expect(result.output).toContain('Projects (functional):');
     expect(result.output).toContain('hs-faust');
-    expect(result.output).not.toContain('OS-nixCfg');
+    expect(result.output).not.toContain('infra-nixCfg');
   });
 
   it('reports unknown commands as errors', () => {
@@ -97,7 +97,7 @@ describe('projects', () => {
   it('lists every project without a filter', () => {
     const output = executeCommand('projects').output;
 
-    for (const name of ['HybridTransformer-MFIF', 'OS-nixCfg', 'hs-faust', 'kanata-service']) {
+    for (const name of ['HybridTransformer-MFIF', 'infra-nixCfg', 'hs-faust', 'kanata-service']) {
       expect(output).toContain(name);
     }
   });

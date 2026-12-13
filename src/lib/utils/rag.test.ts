@@ -7,7 +7,7 @@ describe('retrieveContext', () => {
   it('returns relevant context for a project query', () => {
     const context = retrieveContext('tell me about the nixos configuration project', 3);
 
-    expect(context).toContain('### OS-nixCfg: Multi-Platform NixOS Configuration');
+    expect(context).toContain('### infra-nixCfg: Multi-Platform NixOS Configuration');
     expect(context).toContain('### Who is Divit Mittal');
   });
 
