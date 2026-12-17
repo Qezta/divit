@@ -18,6 +18,8 @@
   }
 
   let playClickSound: (() => void) | undefined;
+  // The shared cursor parks at the page centre until it gets a mouse position.
+  let pointerMoved = false;
 
   onMount(() => {
     if (!browser || window.innerWidth <= 500) return;
@@ -72,13 +74,22 @@
 </svelte:head>
 
 <svelte:window
+  on:mousemove={() => (pointerMoved = true)}
   on:mousedown={playClickSound}
   on:contextmenu={(e) => e.preventDefault()}
 />
 
-<Cursor />
+<div class:cursor-parked={!pointerMoved}>
+  <Cursor />
+</div>
 <TouchCursor />
 {#if !ipfsMirror}
   <Chatbot />
 {/if}
 <slot />
+
+<style>
+  .cursor-parked :global(.pointer) {
+    visibility: hidden;
+  }
+</style>
