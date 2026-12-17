@@ -65,7 +65,6 @@
         u_resolution: { value: new THREE.Vector2() },
         u_buffer: { value: null },
         u_mouse: { value: target.clone() },
-        u_touch: { value: coarse },
         u_paint: { value: false },
         u_static: { value: motion.matches },
         u_renderpass: { value: false },

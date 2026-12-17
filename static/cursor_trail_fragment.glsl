@@ -4,7 +4,6 @@ uniform float u_time;
 uniform sampler2D u_noise;
 uniform sampler2D u_buffer;
 uniform bool u_renderpass;
-uniform bool u_touch;
 uniform bool u_paint;
 uniform bool u_static;
 
@@ -80,7 +79,8 @@ void main() {
 			1.0
 		);
 		vec3 n = hash33(vec3(uv, u_time * .1));
-		fragcolour = (u_touch || u_static) ? vec3(0.) : vec3(smoothstep(circleSize, 0., length(uv)));
+		// The trail lives in the feedback buffer; the screen pass adds nothing of its own.
+		fragcolour = vec3(0.);
 		tex.rgb += n * .2 - .1;
 		tex.rgb = vec3(dot(tex.rgb, vec3(0.299, 0.587, 0.114)));
 	}
