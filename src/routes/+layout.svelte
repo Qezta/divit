@@ -61,14 +61,21 @@
 </script>
 
 <svelte:head>
-  <meta charset="UTF-8" />
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover"
   />
-  <meta name="og:title" content="Divit Mittal" />
-  <meta property="og:description" content="My personal website" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Divit Mittal" />
+  <meta property="og:title" content="Divit Mittal" />
+  <meta
+    property="og:description"
+    content="Divit Mittal: infrastructure engineer and functional programming enthusiast with a data science background, building reproducible systems and declarative configurations."
+  />
+  <meta property="og:image" content="https://divit.qezta.com/favicon.png" />
+  <meta property="og:image:alt" content="Divit Mittal" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@Divit_Mittal" />
   <meta name="theme-color" content="#000" />
   <title>Divit Mittal</title>
 </svelte:head>

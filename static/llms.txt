@@ -5,7 +5,7 @@
 ## Site
 
 - [Home](https://divit.qezta.com/): Portfolio and digital avatar entry point.
-- [Qezta](https://qezta.com/): Landing site connected to this portfolio.
+- [Qezta](https://www.qezta.com/): Landing site connected to this portfolio.
 - [Sitemap](https://divit.qezta.com/sitemap.xml): XML sitemap for crawlable site URLs.
 - [Robots](https://divit.qezta.com/robots.txt): Crawler access policy.
 - [Age public key](https://divit.qezta.com/age.txt): Post-quantum (ML-KEM-768 + X25519) age recipient for sending Divit encrypted files: `curl -s https://divit.qezta.com/age.txt | age -R - file > file.age`.
