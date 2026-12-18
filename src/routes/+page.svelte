@@ -6,7 +6,48 @@
   import LastCommit from "$lib/components/LastCommit.svelte";
   import LiveStatus from "$lib/components/LiveStatus.svelte";
   import Terminal from "$lib/components/Terminal.svelte";
+
+  const origin = "https://divit.qezta.com";
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${origin}/`,
+    url: `${origin}/`,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${origin}/#person`,
+      name: "Divit Mittal",
+      url: `${origin}/`,
+      image: `${origin}/favicon.png`,
+      description:
+        "Infrastructure engineer and functional programming enthusiast with a data science background.",
+      worksFor: {
+        "@type": "Organization",
+        "@id": "https://www.qezta.com/#organization",
+        name: "Qezta",
+        url: "https://www.qezta.com/",
+      },
+      sameAs: [
+        "https://github.com/DivitMittal",
+        "https://www.linkedin.com/in/divit-mittal",
+        "https://x.com/Divit_Mittal",
+        "https://mastodon.social/@divit",
+        "https://bsky.app/profile/divitm.bsky.social",
+        "https://huggingface.co/divitmittal",
+        "https://www.kaggle.com/divitmittal",
+      ],
+    },
+  });
+  // Escape "<" so the JSON can't close the script element early.
+  const jsonLdTag = `<script type="application/ld+json">${jsonLd.replace(/</g, "\\u003c")}</${"script"}>`;
 </script>
+
+<svelte:head>
+  <link rel="canonical" href="{origin}/" />
+  <meta property="og:url" content="{origin}/" />
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static JSON-LD built above -->
+  {@html jsonLdTag}
+</svelte:head>
 
 <main class="portfolio">
   <Card
