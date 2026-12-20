@@ -1,3 +1,11 @@
+@font-face {
+  font-display: swap;
+  font-family: "Caskaydia Cove";
+  font-style: normal;
+  font-weight: 200 700;
+  src: url("/fonts/caskaydia-cove-variable.ttf") format("truetype");
+}
+
 html,
 body,
 .container {
@@ -8,7 +16,7 @@ body,
 .text {
   font-size: 44vw;
   font-weight: 700;
-  font-family: inter, sans-serif;
+  font-family: "Caskaydia Cove", ui-monospace, monospace;
   user-select: none;
 }
 

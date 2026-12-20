@@ -32,7 +32,7 @@
     box-sizing: border-box;
     max-width: 46rem;
     margin: 1.5rem auto 0;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: var(--main-font);
     font-size: 12px;
     line-height: 1.6;
   }

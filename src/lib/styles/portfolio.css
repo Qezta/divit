@@ -51,7 +51,7 @@ main.portfolio #card {
   border-radius: 0;
   background: #171717;
   color: #ccc;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--main-font);
   font-weight: 400;
 }
 
@@ -85,7 +85,7 @@ main.portfolio #card {
   background: none;
   color: #f5f5f5;
   -webkit-text-fill-color: currentColor;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--main-font);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -153,7 +153,7 @@ main.portfolio #card {
 
 :root body .source-link,
 :root body .source-link * {
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--main-font);
   font-weight: 400;
 }
 

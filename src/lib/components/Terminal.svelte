@@ -285,7 +285,7 @@ about  background & experience`,
   .terminal-container,
   .terminal-container :global(*) {
     box-sizing: border-box;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: var(--main-font);
   }
 
   .terminal-toggle {

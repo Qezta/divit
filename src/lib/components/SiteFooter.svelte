@@ -45,7 +45,7 @@
   .label,
   a,
   p {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: var(--main-font);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.6;

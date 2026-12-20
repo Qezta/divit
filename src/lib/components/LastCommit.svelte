@@ -31,7 +31,7 @@
     gap: 0 0.6rem;
     margin: 0 0 0.75rem;
     min-width: 0;
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: var(--main-font);
     font-size: 12px;
     line-height: 1.6;
   }
