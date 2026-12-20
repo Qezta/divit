@@ -1,4 +1,56 @@
 {
   "framework": "sveltekit",
-  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)*.md' ':(exclude).github' ':(exclude)flake' ':(exclude)flake.nix' ':(exclude)flake.lock'"
+  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- . ':(exclude)*.md' ':(exclude).github' ':(exclude)flake' ':(exclude)flake.nix' ':(exclude)flake.lock'",
+  "redirects": [
+    {
+      "source": "/github",
+      "destination": "https://github.com/DivitMittal",
+      "permanent": false
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/divit-mittal",
+      "permanent": false
+    },
+    {
+      "source": "/huggingface",
+      "destination": "https://huggingface.co/divitmittal",
+      "permanent": false
+    },
+    {
+      "source": "/hf",
+      "destination": "https://huggingface.co/divitmittal",
+      "permanent": false
+    },
+    {
+      "source": "/kaggle",
+      "destination": "https://www.kaggle.com/divitmittal",
+      "permanent": false
+    },
+    {
+      "source": "/x",
+      "destination": "https://x.com/Divit_Mittal",
+      "permanent": false
+    },
+    {
+      "source": "/twitter",
+      "destination": "https://x.com/Divit_Mittal",
+      "permanent": false
+    },
+    {
+      "source": "/mastodon",
+      "destination": "https://mastodon.social/@divit",
+      "permanent": false
+    },
+    {
+      "source": "/bluesky",
+      "destination": "https://bsky.app/profile/divitm.bsky.social",
+      "permanent": false
+    },
+    {
+      "source": "/bsky",
+      "destination": "https://bsky.app/profile/divitm.bsky.social",
+      "permanent": false
+    }
+  ]
 }
