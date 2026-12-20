@@ -1,15 +1,12 @@
 @font-face {
   font-display: swap;
-  font-family: "Roboto Regular";
+  font-family: "Caskaydia Cove";
   font-style: normal;
-  font-weight: 400;
-  src: url("/fonts/roboto-regular.ttf");
+  font-weight: 200 700;
+  src: url("/fonts/caskaydia-cove-variable.ttf") format("truetype");
 }
 
-@font-face {
-  font-display: swap;
-  font-family: "Roboto Flex";
-  font-style: normal;
-  font-weight: 900;
-  src: url("/fonts/roboto-flex-variable.ttf");
+:root {
+  --main-font: "Caskaydia Cove", ui-monospace, monospace;
+  --highlight-font: "Caskaydia Cove", ui-monospace, monospace;
 }

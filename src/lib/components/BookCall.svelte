@@ -23,7 +23,7 @@
   }
 
   button {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-family: var(--main-font);
     font-size: 13px;
     line-height: 1.6;
     min-height: 44px;

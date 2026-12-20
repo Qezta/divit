@@ -43,7 +43,7 @@
       color: #667eea;
       padding: 0.15rem 0.4rem;
       border-radius: 4px;
-      font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      font-family: var(--main-font);
       font-size: 0.85em;
       font-weight: 600;
     }
