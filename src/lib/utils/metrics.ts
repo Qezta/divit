@@ -89,7 +89,7 @@ const GITHUB_USERNAME = "DivitMittal";
 const GITHUB_ORG = "Qezta";
 // The org profile repo holds no work of its own.
 const ORG_REPOS_HIDDEN = [".github"];
-const CACHE_KEY = "divit_metrics_cache_v3";
+const CACHE_KEY = "divit_metrics_cache_v4";
 const CACHE_DURATION_MS = 1000 * 60 * 60;
 
 interface CachedMetrics {
@@ -110,8 +110,6 @@ const CATEGORY_REPOS: [RepoCategory, string[]][] = [
       "qezta/infra",
       // Typed Nix model of a company, compiled to policy and config files
       "qezta/company-framework",
-      // Ansible configuration management for Windows hosts
-      "divitmittal/playbooks-4-windows",
     ],
   ],
   [
@@ -129,11 +127,9 @@ const CATEGORY_REPOS: [RepoCategory, string[]][] = [
   [
     "Systems Programming & Developer Tools",
     [
-      "divitmittal/answerci",
       "divitmittal/citestage",
       "divitmittal/android-kvm",
       "divitmittal/tltr",
-      "divitmittal/lagrangian-reconstruction",
       "divitmittal/wled-assitant",
       "divitmittal/audioresswitcher-raycast",
       "divitmittal/kanata-service",
@@ -160,7 +156,6 @@ const CATEGORY_REPOS: [RepoCategory, string[]][] = [
       "qezta/site",
       "qezta/ui",
       "qezta/ssh",
-      "divitmittal/professionalstay-site",
       "divitmittal/zestaads",
       "divitmittal/merinetworth",
     ],
