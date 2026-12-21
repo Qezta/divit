@@ -42,7 +42,7 @@ export type RepoCategory =
 
 export interface Project {
   name: string;
-  url: string;
+  url?: string;
   type: "github" | "huggingface" | "space" | "kaggle";
   // GitHub fields
   stars?: number;
@@ -50,6 +50,7 @@ export interface Project {
   language?: string | null;
   description?: string;
   isFork?: boolean;
+  isPrivate?: boolean;
   // HuggingFace fields
   downloads?: number;
   likes?: number;
@@ -180,6 +181,47 @@ const REPO_CATEGORY = new Map<string, RepoCategory>(
     names.map((name) => [name, category] as const),
   ),
 );
+
+export interface PrivateRepo {
+  name: string;
+  category: RepoCategory;
+  language?: string;
+}
+
+// Private repos aren't returned by the unauthenticated GitHub API; list them
+// explicitly so they still appear under their category, labelled as private.
+export const PRIVATE_REPOS: PrivateRepo[] = [
+  {
+    name: "OS-nixCfg-secrets",
+    category: "Infrastructure as Code",
+    language: "Nix",
+  },
+  {
+    name: "CUDA-Transformer",
+    category: "Machine Learning & Data Engineering",
+    language: "TeX",
+  },
+  {
+    name: "answerci",
+    category: "Systems Programming & Developer Tools",
+    language: "Rust",
+  },
+  {
+    name: "pedal-thoughtd",
+    category: "Systems Programming & Developer Tools",
+    language: "Rust",
+  },
+  {
+    name: "quant-nixCfg",
+    category: "Nix Modules & Dotfiles",
+    language: "Python",
+  },
+  {
+    name: "cv-data",
+    category: "Docs & Knowledge as Code",
+    language: "Nix",
+  },
+];
 
 function repoKey(repo: GitHubRepo): string {
   return repo.name.includes("/")
@@ -493,6 +535,7 @@ export async function fetchMetrics(useCache = true): Promise<Metrics> {
   const projectCategoryMap = new Map<RepoCategory, Project[]>();
 
   // Add GitHub repos as projects
+  const publicRepoNames = new Set(repos.map((r) => r.name.toLowerCase()));
   for (const repo of repos) {
     const category = categorizeRepo(repo);
     if (!projectCategoryMap.has(category)) {
@@ -507,6 +550,20 @@ export async function fetchMetrics(useCache = true): Promise<Metrics> {
       language: repo.language,
       description: repo.description,
       isFork: repo.isFork,
+    });
+  }
+
+  // Add private repos (skip any that have since been made public)
+  for (const repo of PRIVATE_REPOS) {
+    if (publicRepoNames.has(repo.name.toLowerCase())) continue;
+    if (!projectCategoryMap.has(repo.category)) {
+      projectCategoryMap.set(repo.category, []);
+    }
+    projectCategoryMap.get(repo.category)!.push({
+      name: repo.name,
+      type: "github",
+      language: repo.language ?? null,
+      isPrivate: true,
     });
   }
 

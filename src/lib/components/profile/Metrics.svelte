@@ -165,37 +165,49 @@
 
         {#if expandedCategory === category}
           <div class="category-repos" transition:slide>
-            {#each projects as project (project.url)}
-              <!-- External links: SvelteKit's resolve() is for in-app routes -->
-              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-              <a href={project.url} target="_blank" rel="noopener noreferrer" class="repo-item">
-                <div class="repo-info">
-                  <div class="repo-name">{project.name}</div>
-                  {#if project.type === 'github' && project.language}
-                    <span class="repo-lang">{project.language}</span>
-                  {:else if project.type === 'huggingface'}
-                    <span class="repo-lang">🤗 Model</span>
-                  {:else if project.type === 'space'}
-                    <span class="repo-lang">🤗 Space</span>
-                  {:else if project.type === 'kaggle'}
-                    <span class="repo-lang">📊 Dataset</span>
-                  {/if}
-                  {#if project.type === 'huggingface' && project.likes !== undefined}
-                    <span class="repo-lang">♥ {project.likes}</span>
-                  {/if}
-                  {#if project.type === 'kaggle' && project.views !== undefined}
-                    <span class="repo-lang">👁 {project.views}</span>
-                  {/if}
+            {#each projects as project (project.url ?? `private:${project.name}`)}
+              {#if project.isPrivate || !project.url}
+                <div class="repo-item private">
+                  <div class="repo-info">
+                    <div class="repo-name">{project.name}</div>
+                    {#if project.language}
+                      <span class="repo-lang">{project.language}</span>
+                    {/if}
+                    <span class="repo-badge-private">private</span>
+                  </div>
                 </div>
-                <div class="repo-stats">
-                  {#if getProjectMetric(project).value > 0}
-                    <span class="repo-stars"
-                      >{getProjectMetric(project).label}
-                      {getProjectMetric(project).value}</span
-                    >
-                  {/if}
-                </div>
-              </a>
+              {:else}
+                <!-- External links: SvelteKit's resolve() is for in-app routes -->
+                <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+                <a href={project.url} target="_blank" rel="noopener noreferrer" class="repo-item">
+                  <div class="repo-info">
+                    <div class="repo-name">{project.name}</div>
+                    {#if project.type === 'github' && project.language}
+                      <span class="repo-lang">{project.language}</span>
+                    {:else if project.type === 'huggingface'}
+                      <span class="repo-lang">🤗 Model</span>
+                    {:else if project.type === 'space'}
+                      <span class="repo-lang">🤗 Space</span>
+                    {:else if project.type === 'kaggle'}
+                      <span class="repo-lang">📊 Dataset</span>
+                    {/if}
+                    {#if project.type === 'huggingface' && project.likes !== undefined}
+                      <span class="repo-lang">♥ {project.likes}</span>
+                    {/if}
+                    {#if project.type === 'kaggle' && project.views !== undefined}
+                      <span class="repo-lang">👁 {project.views}</span>
+                    {/if}
+                  </div>
+                  <div class="repo-stats">
+                    {#if getProjectMetric(project).value > 0}
+                      <span class="repo-stars"
+                        >{getProjectMetric(project).label}
+                        {getProjectMetric(project).value}</span
+                      >
+                    {/if}
+                  </div>
+                </a>
+              {/if}
             {/each}
           </div>
         {/if}
@@ -399,6 +411,15 @@
       transform: translateX(4px);
     }
 
+    &.private {
+      cursor: default;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.04);
+        transform: none;
+      }
+    }
+
     &:last-child {
       margin-bottom: 0;
     }
@@ -427,6 +448,17 @@
     background: rgba(255, 255, 255, 0.05);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .repo-badge-private {
+    font-size: 0.62rem;
+    color: #a0a8c0;
+    background: rgba(160, 168, 192, 0.12);
+    border: 1px solid rgba(160, 168, 192, 0.25);
+    padding: 0.08rem 0.35rem;
+    border-radius: 3px;
+    text-transform: lowercase;
     flex-shrink: 0;
   }
 
