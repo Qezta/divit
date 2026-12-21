@@ -109,7 +109,7 @@ This early experience gave Divit deep exposure to production infrastructure conc
 • Task: Fusing multiple images of the same scene taken at different focal depths into a single all-in-focus image
 • Applications: Autonomous driving cameras, medical imaging, surveillance systems, microscopy
 • Datasets: Evaluated on LLVIP, TNO, and MSRS benchmarks
-• Published: Available on HuggingFace (divitmittal/HybridTransformer-MFIF) with a live demo
+• Published: Open-source on GitHub (DivitMittal/HybridTransformer-MFIF) and HuggingFace (divitmittal/HybridTransformer-MFIF) with a live demo
 • Built with: PyTorch, HuggingFace Transformers, Python
 
 This project showcases Divit's ability to work with state-of-the-art architectures and contribute original research-grade ML work.`,
